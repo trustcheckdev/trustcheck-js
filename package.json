@@ -1,0 +1,18 @@
+{
+  "name": "trustcheck-js",
+  "version": "0.1.0",
+  "description": "Typed client and CLI for TrustCheck public data",
+  "private": true,
+  "repository": "github:trustcheckdev/trustcheck-js",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "bin": { "trustcheck": "./bin/trustcheck.js" },
+  "files": ["bin", "dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}
